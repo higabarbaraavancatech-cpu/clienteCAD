@@ -1,0 +1,233 @@
+<!DOCTYPE html> <!-- Declara que o documento utiliza a versão HTML5 -->
+<html lang="pt-BR"> <!-- Define o idioma principal da página como Português do Brasil -->
+
+<head> <!-- Início do cabeçalho do documento com metadados -->
+    <meta charset="UTF-8"> <!-- Define a codificação de caracteres como UTF-8 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Define a visualização responsiva para dispositivos móveis -->
+    <title>Sistema de Cadastro de Clientes</title> <!-- Define o título que aparece na aba do navegador -->
+    <link rel="stylesheet" href="style.css"> <!-- Vincula o arquivo CSS externo para estilização da página -->
+</head> <!-- Fim do cabeçalho do documento -->
+
+<body> <!-- Início do corpo visível da página -->
+
+    <!-- TELA DE AUTENTICAÇÃO (LOGIN) -->
+    <div id="auth-container" class="card"> <!-- Container principal para a tela de autenticação -->
+        <h2>Acesso ao Sistema</h2> <!-- Título da tela de login -->
+        <form id="login-form"> <!-- Formulário de autenticação do usuário -->
+            <div class="form-group"> <!-- Agrupador para o campo de e-mail -->
+                <label for="login-email">E-mail:</label> <!-- Rótulo para o campo de e-mail -->
+                <input type="email" id="login-email" required placeholder="seu@email.com">
+                <!-- Campo de entrada para o e-mail de login -->
+            </div> <!-- Fim do agrupador de e-mail -->
+            <div class="form-group"> <!-- Agrupador para o campo de senha -->
+                <label for="login-password">Senha:</label> <!-- Rótulo para o campo de senha -->
+                <input type="password" id="login-password" required placeholder="******">
+                <!-- Campo de entrada para a senha de login -->
+            </div> <!-- Fim do agrupador de senha -->
+            <button type="submit" class="btn primary">Entrar</button> <!-- Botão para submeter o formulário de login -->
+            <p id="auth-error" class="error-msg"></p>
+            <!-- Parágrafo para exibição de mensagens de erro de autenticação -->
+        </form> <!-- Fim do formulário de login -->
+    </div> <!-- Fim da tela de autenticação -->
+
+    <!-- PAINEL PRINCIPAL DO SISTEMA (CLIENTES) -->
+    <div id="app-container" class="card hidden"> <!-- Container principal da aplicação (oculto por padrão) -->
+        <header class="app-header"> <!-- Cabeçalho do painel do sistema -->
+            <h2>Cadastro de Clientes</h2> <!-- Título principal do aplicativo -->
+            <button id="btn-logout" class="btn danger">Sair</button> <!-- Botão para encerrar a sessão do usuário -->
+        </header> <!-- Fim do cabeçalho do painel -->
+
+        <!-- FORMULÁRIO DE CADASTRO -->
+        <form id="client-form"> <!-- Formulário principal para manipulação de dados do cliente -->
+            <input type="hidden" id="client-id">
+            <!-- Campo oculto para armazenar o ID do Firestore em caso de edição -->
+
+            <!-- SEÇÃO DA FOTO DO CLIENTE -->
+            <div class="form-section"> <!-- Seção isolada para upload e captura da foto -->
+                <h3>Foto do Cliente</h3> <!-- Título da seção de foto -->
+                <div class="photo-controls"> <!-- Container de controles de captura e exibição de mídia -->
+                    <div class="preview-box"> <!-- Caixa visual para exibição da foto final ou preview -->
+                        <img id="photo-preview" src="https://via.placeholder.com/150" alt="Preview da Foto">
+                        <!-- Elemento de imagem para preview -->
+                        <video id="webcam-video" autoplay playsinline class="hidden"></video>
+                        <!-- Elemento de vídeo para visualização em tempo real da webcam -->
+                        <canvas id="photo-canvas" class="hidden"></canvas>
+                        <!-- Elemento canvas utilizado para capturar o frame da foto -->
+                    </div> <!-- Fim da caixa visual -->
+                    <div class="button-group"> <!-- Grupo de botões para operações de foto -->
+                        <label for="photo-file" class="btn secondary">Arquivo Local</label>
+                        <!-- Rótulo customizado atuando como botão de upload -->
+                        <input type="file" id="photo-file" accept="image/*" class="hidden">
+                        <!-- Campo de entrada oculto de arquivo -->
+                        <button type="button" id="btn-open-webcam" class="btn secondary">Abrir Webcam</button>
+                        <!-- Botão para acionar a câmera -->
+                        <button type="button" id="btn-capture-webcam" class="btn success hidden">Capturar Foto</button>
+                        <!-- Botão para congelar o frame e gerar a foto -->
+                    </div> <!-- Fim do grupo de botões da foto -->
+                </div> <!-- Fim do container de foto -->
+            </div> <!-- Fim da seção da foto -->
+
+            <!-- DADOS PESSOAIS E DOCUMENTOS -->
+            <div class="form-section"> <!-- Seção para campos de informações pessoais -->
+                <h3>Dados Pessoais</h3> <!-- Título da seção de dados pessoais -->
+
+                <div class="form-group"> <!-- Agrupador para o campo de Nome Completo -->
+                    <label for="client-name">Nome Completo:</label> <!-- Rótulo do campo de nome -->
+                    <input type="text" id="client-name" required placeholder="Digite o nome completo">
+                    <!-- Campo de texto para o nome completo -->
+                </div> <!-- Fim do agrupador de Nome Completo -->
+
+                <div class="form-group"> <!-- Agrupador para seleção do tipo de documento -->
+                    <label>Tipo de Documento:</label> <!-- Rótulo indicativo para os botões de seleção -->
+                    <div class="doc-type-buttons"> <!-- Container dos botões do tipo de documento -->
+                        <button type="button" class="btn doc-btn active" data-doc="CPF">CPF</button>
+                        <!-- Botão para selecionar o documento CPF -->
+                        <button type="button" class="btn doc-btn" data-doc="RG">RG</button>
+                        <!-- Botão para selecionar o documento RG -->
+                        <button type="button" class="btn doc-btn" data-doc="CNH">CNH</button>
+                        <!-- Botão para selecionar o documento CNH -->
+                    </div> <!-- Fim dos botões de tipo de documento -->
+                </div> <!-- Fim do agrupador do tipo de documento -->
+
+                <div class="form-group"> <!-- Agrupador para a entrada do documento com máscara -->
+                    <label for="client-doc" id="doc-label">CPF:</label>
+                    <!-- Rótulo dinâmico atualizado conforme a seleção -->
+                    <input type="text" id="client-doc" required placeholder="000.000.000-00">
+                    <!-- Campo de texto com máscara aplicada -->
+                </div> <!-- Fim do agrupador do número do documento -->
+
+                <div class="form-group"> <!-- Agrupador para o campo de E-mail do cliente -->
+                    <label for="client-email">E-mail:</label> <!-- Rótulo para o e-mail -->
+                    <input type="email" id="client-email" required placeholder="cliente@email.com">
+                    <!-- Campo de entrada de e-mail -->
+                </div> <!-- Fim do agrupador de E-mail -->
+            </div> <!-- Fim da seção de dados pessoais -->
+
+            <!-- ENDEREÇO AUTOMÁTICO (VIACEP) -->
+            <div class="form-section"> <!-- Seção dedicada ao endereço do cliente -->
+                <h3>Endereço</h3> <!-- Título da seção de endereço -->
+
+                <div class="form-row"> <!-- Linha de layout em grid/flex para CEP -->
+                    <div class="form-group col-4"> <!-- Agrupador com tamanho proporcional para o CEP -->
+                        <label for="client-cep">CEP:</label> <!-- Rótulo para o CEP -->
+                        <input type="text" id="client-cep" maxlength="9" placeholder="00000-000">
+                        <!-- Campo de entrada do CEP com limite de caracteres -->
+                    </div> <!-- Fim do campo de CEP -->
+                </div> <!-- Fim da linha de CEP -->
+
+                <div class="form-row"> <!-- Linha de layout para rua e número -->
+                    <div class="form-group col-8"> <!-- Agrupador para a rua/avenida -->
+                        <label for="client-street">Rua/Av:</label> <!-- Rótulo da rua -->
+                        <input type="text" id="client-street" required readonly>
+                        <!-- Campo de entrada da rua (preenchido pela API) -->
+                    </div> <!-- Fim do campo de rua -->
+                    <div class="form-group col-4"> <!-- Agrupador para o número do imóvel -->
+                        <label for="client-number">Número:</label> <!-- Rótulo do número -->
+                        <input type="text" id="client-number" required placeholder="123">
+                        <!-- Campo de entrada para digitação manual do número -->
+                    </div> <!-- Fim do campo de número -->
+                </div> <!-- Fim da linha de rua e número -->
+
+                <div class="form-row"> <!-- Linha de layout para complemento e bairro -->
+                    <div class="form-group col-6"> <!-- Agrupador para complemento -->
+                        <label for="client-complement">Complemento:</label> <!-- Rótulo do complemento -->
+                        <input type="text" id="client-complement" placeholder="Apto 101">
+                        <!-- Campo de entrada para o complemento (opcional) -->
+                    </div> <!-- Fim do campo de complemento -->
+                    <div class="form-group col-6"> <!-- Agrupador para o bairro -->
+                        <label for="client-neighborhood">Bairro:</label> <!-- Rótulo do bairro -->
+                        <input type="text" id="client-neighborhood" required readonly>
+                        <!-- Campo de entrada do bairro (preenchido pela API) -->
+                    </div> <!-- Fim do campo de bairro -->
+                </div> <!-- Fim da linha de complemento e bairro -->
+
+                <div class="form-row"> <!-- Linha de layout para cidade e estado -->
+                    <div class="form-group col-8"> <!-- Agrupador para a cidade -->
+                        <label for="client-city">Cidade:</label> <!-- Rótulo da cidade -->
+                        <input type="text" id="client-city" required readonly>
+                        <!-- Campo de entrada da cidade (preenchido pela API) -->
+                    </div> <!-- Fim do campo de cidade -->
+                    <div class="form-group col-4"> <!-- Agrupador para o Estado (UF) -->
+                        <label for="client-uf">UF:</label> <!-- Rótulo do Estado -->
+                        <input type="text" id="client-uf" required readonly>
+                        <!-- Campo de entrada do Estado/UF (preenchido pela API) -->
+                    </div> <!-- Fim do campo de Estado -->
+                </div> <!-- Fim da linha de cidade e estado -->
+            </div> <!-- Fim da seção de endereço -->
+
+            <!-- BOTÕES DE AÇÃO CRUD -->
+            <div class="action-buttons"> <!-- Container dos botões das operações do cadastro -->
+                <button type="button" id="btn-create" class="btn primary">Cadastrar</button>
+                <!-- Botão para criar novo cadastro -->
+                <button type="button" id="btn-update" class="btn warning hidden">Alterar</button>
+                <!-- Botão para atualizar cadastro existente -->
+                <button type="button" id="btn-cancel" class="btn secondary hidden">Cancelar</button>
+                <!-- Botão para cancelar modo de edição -->
+            </div> <!-- Fim dos botões de ação CRUD -->
+        </form> <!-- Fim do formulário de clientes -->
+
+        <hr class="divider"> <!-- Divisor visual entre o formulário e a listagem -->
+
+        <!-- SEÇÃO DE PESQUISA E CONSULTA -->
+        <div class="search-section"> <!-- Container da busca de clientes -->
+            <h3>Consultar Clientes</h3> <!-- Título da seção de consulta -->
+            <div class="search-box"> <!-- Caixa de entrada para digitação da consulta -->
+                <input type="text" id="search-input" placeholder="Buscar por Nome ou Documento...">
+                <!-- Campo de entrada de busca -->
+                <button id="btn-search" class="btn secondary">Consultar</button> <!-- Botão para disparar a consulta -->
+            </div> <!-- Fim da caixa de entrada de busca -->
+        </div> <!-- Fim da seção de pesquisa -->
+
+        <!-- PAINEL DE RELATÓRIOS E IMPRESSÃO -->
+        <div class="reports-section"> <!-- Container de emissão de relatórios -->
+            <h3>Relatórios e Impressão</h3> <!-- Título da seção de relatórios -->
+            <div class="reports-buttons"> <!-- Grupo de botões para impressão -->
+                <button id="print-all" class="btn info">Imprimir Geral</button>
+                <!-- Botão para imprimir relatório completo -->
+                <div class="inline-filter"> <!-- Agrupador para filtro de impressão por Cidade -->
+                    <input type="text" id="print-city-filter" placeholder="Cidade">
+                    <!-- Campo para informar a cidade -->
+                    <button id="print-city" class="btn info">Imprimir p/ Cidade</button>
+                    <!-- Botão para disparar o relatório por cidade -->
+                </div> <!-- Fim do agrupador de cidade -->
+                <div class="inline-filter"> <!-- Agrupador para filtro de impressão por UF -->
+                    <input type="text" id="print-uf-filter" maxlength="2" placeholder="UF">
+                    <!-- Campo para informar a UF -->
+                    <button id="print-uf" class="btn info">Imprimir p/ UF</button>
+                    <!-- Botão para disparar o relatório por UF -->
+                </div> <!-- Fim do agrupador de UF -->
+            </div> <!-- Fim do grupo de botões -->
+        </div> <!-- Fim da seção de relatórios -->
+
+        <!-- TABELA DE EXIBIÇÃO E IMPRESSÃO DE CLIENTES -->
+        <div class="table-container" id="printable-area"> <!-- Container da tabela preparado para área de impressão -->
+            <div id="print-header" class="print-only"> <!-- Cabeçalho visível exclusivamente durante a impressão -->
+                <h1>Relatório de Clientes Cadastrados</h1> <!-- Título do documento impresso -->
+                <p id="print-date"></p> <!-- Parágrafo para inserção da data e hora da impressão -->
+            </div> <!-- Fim do cabeçalho de impressão -->
+
+            <table class="data-table"> <!-- Tabela de exibição dos dados dos clientes -->
+                <thead> <!-- Cabeçalho da tabela -->
+                    <tr> <!-- Linha de colunas do cabeçalho -->
+                        <th>Foto</th> <!-- Coluna da imagem do cliente -->
+                        <th>Nome</th> <!-- Coluna do nome do cliente -->
+                        <th>Documento</th> <!-- Coluna do tipo/número de documento -->
+                        <th>E-mail</th> <!-- Coluna do endereço de e-mail -->
+                        <th>Cidade/UF</th> <!-- Coluna agregada de cidade e estado -->
+                        <th class="no-print">Ações</th> <!-- Coluna com botões de ação (ocultada na impressão) -->
+                    </tr> <!-- Fim da linha de colunas -->
+                </thead> <!-- Fim do cabeçalho da tabela -->
+                <tbody id="clients-tbody"> <!-- Corpo da tabela preenchido dinamicamente via JS -->
+                    <!-- Conteúdo alimentado dinamicamente via JavaScript -->
+                </tbody> <!-- Fim do corpo da tabela -->
+            </table> <!-- Fim da tabela de dados -->
+        </div> <!-- Fim do container da tabela -->
+
+    </div> <!-- Fim da aplicação principal -->
+
+    <!-- INCLUSÃO DA LÓGICA JS EM MÓDULO -->
+    <script type="module" src="app.js"></script> <!-- Importa o script JavaScript como módulo ES6 -->
+</body> <!-- Fim do corpo da página -->
+
+</html> <!-- Fim do documento HTML -->

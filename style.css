@@ -1,0 +1,587 @@
+/* REGRAS E ESTILOS GERAIS DE RESETAÇÃO */
+* {
+    /* Seleciona todos os elementos do documento */
+    box-sizing: border-box;
+    /* Define o modelo de caixa calculando borda e padding dentro da dimensão */
+    margin: 0;
+    /* Remove as margens externas padrão de todos os elementos */
+    padding: 0;
+    /* Remove os espaçamentos internos padrão de todos os elementos */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Define a família tipográfica da interface */
+}
+
+/* Fim do reset global */
+
+body {
+    /* Estilização do corpo da página */
+    background-color: #f4f6f9;
+    /* Define a cor de fundo acinzentada para a aplicação */
+    color: #333;
+    /* Define a cor do texto padrão em tom escuro */
+    display: flex;
+    /* Define layout em Flexbox para centralização */
+    justify-content: center;
+    /* Centraliza o conteúdo horizontalmente */
+    align-items: center;
+    /* Centraliza o conteúdo verticalmente */
+    min-height: 100vh;
+    /* Garante altura mínima equivalente a 100% da tela */
+    padding: 20px;
+    /* Adiciona espaçamento interno nas bordas da página */
+}
+
+/* Fim do body */
+
+/* CONTAINERS E CARDS */
+.card {
+    /* Classe padrão para contêineres de conteúdo */
+    background: #ffffff;
+    /* Fundo branco para destaque do conteúdo */
+    border-radius: 8px;
+    /* Arredondamento suave das bordas */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    /* Sombra externa suave para dar profundidade */
+    padding: 30px;
+    /* Espaçamento interno dentro do card */
+    width: 100%;
+    /* Ocupa a largura máxima disponível */
+    max-width: 900px;
+    /* Define largura limite para telas grandes */
+}
+
+/* Fim da classe card */
+
+.hidden {
+    /* Classe de utilidade para ocultar elementos */
+    display: none !important;
+    /* Força a ocultação visual do elemento */
+}
+
+/* Fim da classe hidden */
+
+/* CABEÇALHOS E TÍTULOS */
+.app-header {
+    /* Estilo do cabeçalho principal do painel */
+    display: flex;
+    /* Layout em linha usando flexbox */
+    justify-content: space-between;
+    /* Distribui os itens com espaço entre eles */
+    align-items: center;
+    /* Alinha o título e botão verticalmente */
+    margin-bottom: 25px;
+    /* Espaçamento inferior do cabeçalho */
+    border-bottom: 2px solid #eaeff5;
+    /* Linha sutil de divisão */
+    padding-bottom: 15px;
+    /* Espaço entre o texto e a linha divisória */
+}
+
+/* Fim do app-header */
+
+h2,
+h3 {
+    /* Estilo comum para títulos h2 e h3 */
+    color: #2c3e50;
+    /* Cor azul escuro corporativa */
+    margin-bottom: 15px;
+    /* Espaçamento inferior padrão para títulos */
+}
+
+/* Fim dos títulos */
+
+.form-section {
+    /* Container de agrupamento de seções do formulário */
+    margin-bottom: 25px;
+    /* Separação entre seções do formulário */
+    background: #fdfdfd;
+    /* Fundo ligeiramente destacado */
+    padding: 15px;
+    /* Espaçamento interno da seção */
+    border: 1px solid #e9ecef;
+    /* Borda fina para delimitação visual */
+    border-radius: 6px;
+    /* Borda arredondada suave */
+}
+
+/* Fim de form-section */
+
+/* ELEMENTOS DE FORMULÁRIO E LAYOUT */
+.form-group {
+    /* Agrupador individual de rotulo e entrada */
+    margin-bottom: 15px;
+    /* Distância para o próximo campo */
+    display: flex;
+    /* Flexbox para estrutura flexível */
+    flex-direction: column;
+    /* Organiza rótulo acima do campo de entrada */
+}
+
+/* Fim do form-group */
+
+.form-row {
+    /* Estrutura de linha contendo múltiplos campos */
+    display: flex;
+    /* Layout em linha com flexbox */
+    gap: 15px;
+    /* Espaçamento constante entre os campos da linha */
+    flex-wrap: wrap;
+    /* Quebra linha caso não haja espaço em telas menores */
+}
+
+/* Fim da form-row */
+
+.col-4 {
+    flex: 1 1 calc(33.333% - 15px);
+}
+
+/* Largura proporcional correspondente a 1/3 da linha */
+.col-6 {
+    flex: 1 1 calc(50% - 15px);
+}
+
+/* Largura proporcional correspondente a metade da linha */
+.col-8 {
+    flex: 1 1 calc(66.666% - 15px);
+}
+
+/* Largura proporcional correspondente a 2/3 da linha */
+
+label {
+    /* Estilo para rótulos de formulário */
+    font-weight: 600;
+    /* Texto em negrito leve */
+    font-size: 0.9rem;
+    /* Tamanho de fonte reduzido */
+    margin-bottom: 5px;
+    /* Espaço sutil antes do campo */
+    color: #495057;
+    /* Tom de cinza para leitura confortável */
+}
+
+/* Fim do label */
+
+input[type="text"],
+/* Seleciona inputs do tipo texto */
+input[type="email"],
+/* Seleciona inputs do tipo e-mail */
+input[type="password"] {
+    /* Seleciona inputs de senha */
+    width: 100%;
+    /* Ocupa 100% do container */
+    padding: 10px 12px;
+    /* Preenchimento interno para facilidade de clique */
+    border: 1px solid #ced4da;
+    /* Borda em tom de cinza neutro */
+    border-radius: 4px;
+    /* Cantos levemente arredondados */
+    font-size: 1rem;
+    /* Tamanho padrão legível da fonte */
+    transition: border-color 0.2s;
+    /* Transição suave na interação */
+}
+
+/* Fim da estilização de inputs */
+
+input:focus {
+    /* Estilo aplicado ao focalizar no campo */
+    outline: none;
+    /* Remove o contorno padrão do navegador */
+    border-color: #3498db;
+    /* Altera a cor da borda para azul ao focar */
+}
+
+/* Fim do foco */
+
+input[readonly] {
+    /* Estilo para campos somente de leitura */
+    background-color: #e9ecef;
+    /* Cor cinza indicando campo desabilitado */
+    cursor: not-allowed;
+    /* Altera o ponteiro para indicar indisponibilidade */
+}
+
+/* Fim do readonly */
+
+/* CONTROLES DE FOTO E WEBCAM */
+.photo-controls {
+    /* Layout principal da área de mídia */
+    display: flex;
+    /* Alinha o preview e os botões de lado */
+    gap: 20px;
+    /* Espaçamento entre preview e botões */
+    align-items: center;
+    /* Centralização vertical */
+    flex-wrap: wrap;
+    /* Adaptação para telas estreitas */
+}
+
+/* Fim do photo-controls */
+
+.preview-box {
+    /* Caixa container que retém a imagem/webcam */
+    width: 150px;
+    /* Largura fixa do container da imagem */
+    height: 150px;
+    /* Altura fixa do container da imagem */
+    border: 2px dashed #cbd5e1;
+    /* Borda pontilhada indicando área de mídia */
+    border-radius: 8px;
+    /* Arredondamento da caixa */
+    overflow: hidden;
+    /* Corta o excesso do vídeo/imagem */
+    display: flex;
+    /* Flexbox para centralizar a imagem dentro */
+    justify-content: center;
+    /* Centralização horizontal da mídia */
+    align-items: center;
+    /* Centralização vertical da mídia */
+    background: #f8fafc;
+    /* Cor de fundo clara para exibição */
+}
+
+/* Fim do preview-box */
+
+.preview-box img,
+/* Seleciona a imagem dentro da caixa */
+.preview-box video {
+    /* Seleciona o vídeo dentro da caixa */
+    width: 100%;
+    /* Adapta largura ao container */
+    height: 100%;
+    /* Adapta altura ao container */
+    object-fit: cover;
+    /* Ajusta e corta a imagem mantendo a proporção */
+}
+
+/* Fim da mídia de preview */
+
+/* BOTÕES DE DOCUMENTO */
+.doc-type-buttons {
+    /* Container dos botões do tipo de documento */
+    display: flex;
+    /* Organiza botões em linha */
+    gap: 10px;
+    /* Espaçamento entre cada botão */
+}
+
+/* Fim do doc-type-buttons */
+
+.doc-btn {
+    /* Estilo base para botões de documento */
+    background: #e2e8f0;
+    /* Cor de fundo cinza clara */
+    color: #334155;
+    /* Texto cinza escuro */
+    border: none;
+    /* Remove bordas padrão */
+    padding: 8px 16px;
+    /* Preenchimento interno */
+    cursor: pointer;
+    /* Modifica ponteiro ao passar o mouse */
+    border-radius: 4px;
+    /* Arredondamento leve */
+    font-weight: 600;
+    /* Texto em negrito */
+}
+
+/* Fim do doc-btn */
+
+.doc-btn.active {
+    /* Botão selecionado atualmente */
+    background: #3b82f6;
+    /* Azul vibrante para indicar ativação */
+    color: #ffffff;
+    /* Texto em branco */
+}
+
+/* Fim do doc-btn active */
+
+/* ESTILIZAÇÃO DOS BOTÕES GERAIS */
+.btn {
+    /* Classe genérica para estilo de botões */
+    padding: 10px 18px;
+    /* Espaçamento interno do botão */
+    border: none;
+    /* Remove as bordas padrão */
+    border-radius: 4px;
+    /* Arredondamento das pontas */
+    font-weight: 600;
+    /* Texto do botão em negrito */
+    cursor: pointer;
+    /* Define cursor no estilo mãozinha */
+    transition: opacity 0.2s;
+    /* Transição para efeitos de hover */
+    display: inline-flex;
+    /* Formato flexível interno */
+    align-items: center;
+    /* Centraliza conteúdo interno */
+    justify-content: center;
+    /* Centraliza texto/ícone interno */
+}
+
+/* Fim da classe btn */
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+/* Efeito de transparência ao passar o mouse */
+.primary {
+    background: #2563eb;
+    color: #fff;
+}
+
+/* Variação de cor azul primária */
+.secondary {
+    background: #64748b;
+    color: #fff;
+}
+
+/* Variação de cor cinza secundária */
+.success {
+    background: #16a34a;
+    color: #fff;
+}
+
+/* Variação de cor verde sucesso */
+.danger {
+    background: #dc2626;
+    color: #fff;
+}
+
+/* Variação de cor vermelha para ações destrutivas */
+.warning {
+    background: #d97706;
+    color: #fff;
+}
+
+/* Variação de cor laranja para edição */
+.info {
+    background: #0891b2;
+    color: #fff;
+}
+
+/* Variação de cor azul ciano para informações */
+
+.action-buttons {
+    /* Container de ações de formulário */
+    display: flex;
+    /* Layout em linha */
+    gap: 10px;
+    /* Espaçamento entre os botões de submit/cancelar */
+    margin-top: 15px;
+    /* Espaçamento superior */
+}
+
+/* Fim do action-buttons */
+
+.divider {
+    /* Linha horizontal de divisão de áreas */
+    margin: 30px 0;
+    /* Espaço acima e abaixo da linha */
+    border: 0;
+    /* Remove estilo de borda antigo */
+    border-top: 1px solid #e2e8f0;
+    /* Adiciona linha limpa cinza */
+}
+
+/* Fim da classe divider */
+
+/* SEÇÃO DE BUSCA E RELATÓRIOS */
+.search-box,
+.reports-buttons {
+    /* Containers flexíveis de funcionalidades adicionais */
+    display: flex;
+    /* Disposição horizontal */
+    gap: 10px;
+    /* Espaçamento interno */
+    flex-wrap: wrap;
+    /* Adaptação para dispositivos móveis */
+    margin-bottom: 20px;
+    /* Margem inferior de afastamento */
+}
+
+/* Fim do agrupador de buscas/relatórios */
+
+.search-box input {
+    flex: 1;
+}
+
+/* Faz a caixa de busca ocupar todo o espaço restante */
+
+.inline-filter {
+    /* Container do conjunto input + botão nos relatórios */
+    display: flex;
+    /* Alinha campo e botão lado a lado */
+    gap: 5px;
+    /* Distância do campo ao botão */
+}
+
+/* Fim da classe inline-filter */
+
+.inline-filter input {
+    width: 120px;
+}
+
+/* Define largura reduzida fixa para os inputs de filtro */
+
+/* TABELA DE DADOS */
+.table-container {
+    /* Encapsulador da tabela de clientes */
+    width: 100%;
+    /* Ocupa a largura total */
+    overflow-x: auto;
+    /* Permite rolagem horizontal em telas pequenas */
+}
+
+/* Fim do table-container */
+
+.data-table {
+    /* Estilização visual do elemento table */
+    width: 100%;
+    /* Ocupa 100% da área útil do container */
+    border-collapse: collapse;
+    /* Colapsa as bordas duplas da tabela */
+    margin-top: 10px;
+    /* Espaçamento no topo da tabela */
+}
+
+/* Fim da data-table */
+
+.data-table th,
+.data-table td {
+    /* Células de dados e cabeçalhos */
+    padding: 12px;
+    /* Preenchimento confortável das células */
+    text-align: left;
+    /* Alinha o texto à esquerda */
+    border-bottom: 1px solid #e2e8f0;
+    /* Divisor inferior suave entre as linhas */
+    font-size: 0.95rem;
+    /* Tamanho levemente ajustado para adequar colunas */
+}
+
+/* Fim da estilização de células */
+
+.data-table th {
+    /* Estilização exclusiva do cabeçalho da tabela */
+    background-color: #f1f5f9;
+    /* Fundo cinza suave */
+    color: #1e293b;
+    /* Texto escuro destacado */
+}
+
+/* Fim da estilização do th */
+
+.client-thumb {
+    /* Estilo do miniatura da foto do cliente na lista */
+    width: 40px;
+    /* Largura pequena da foto na tabela */
+    height: 40px;
+    /* Altura pequena da foto na tabela */
+    border-radius: 50%;
+    /* Transforma a foto em formato circular */
+    object-fit: cover;
+    /* Ajusta o corte do rosto na miniatura */
+}
+
+/* Fim da thumbnail do cliente */
+
+.print-only {
+    display: none;
+}
+
+/* Oculta na tela normal os elementos marcados para impressão */
+.error-msg {
+    color: #dc2626;
+    font-size: 0.85rem;
+    margin-top: 5px;
+}
+
+/* Estilo para texto de erros de formulário */
+
+/* ESTILIZAÇÃO ESPECÍFICA PARA IMPRESSÃO (CSS PRINT) */
+@media print {
+
+    /* Aplica apenas quando a janela de impressão do navegador é disparada */
+    body {
+        /* Modifica o corpo para o formato impresso */
+        background: #ffffff !important;
+        /* Força fundo totalmente branco */
+        color: #000000 !important;
+        /* Força texto preto para impressão nítida */
+        padding: 0;
+        /* Descarta espaçamentos da tela */
+    }
+
+    /* Fim das alterações de body */
+
+    /* OCULTA ELEMENTOS DESNECESSÁRIOS NO RELATÓRIO */
+    #auth-container,
+    /* Oculta a tela de login */
+    #client-form,
+    /* Oculta o formulário de cadastro */
+    .search-section,
+    /* Oculta os campos de busca */
+    .reports-section,
+    /* Oculta a área de botões de relatório */
+    .app-header,
+    /* Oculta o cabeçalho do app */
+    .divider,
+    /* Oculta linhas decorativas */
+    .no-print,
+    /* Oculta colunas e botões explicitamente marcados */
+    .action-buttons {
+        /* Oculta os botões de formulário */
+        display: none !important;
+        /* Força o encerramento da exibição visual */
+    }
+
+    /* Fim das ocultações de impressão */
+
+    .card {
+        /* Remove formatações de tela do card na folha de papel */
+        box-shadow: none !important;
+        /* Oculta a sombra no papel */
+        padding: 0 !important;
+        /* Remove o espaçamento do card */
+        max-width: 100% !important;
+        /* Ocupa toda a folha impressa */
+    }
+
+    /* Fim do ajuste do card */
+
+    .print-only {
+        /* Exibe elementos criados apenas para o relatório impresso */
+        display: block !important;
+        /* Força a exibição do elemento */
+        margin-bottom: 20px;
+        /* Espaço para a tabela */
+    }
+
+    /* Fim da exibição exclusiva da impressão */
+
+    .data-table {
+        /* Ajuste da tabela para o papel */
+        width: 100% !important;
+        /* Força a largura total da página */
+        border: 1px solid #000 !important;
+        /* Adiciona borda preta nítida para impressão */
+    }
+
+    /* Fim do ajuste da tabela */
+
+    .data-table th,
+    .data-table td {
+        /* Ajusta células na impressão */
+        border: 1px solid #000 !important;
+        /* Força bordas pretas em cada célula */
+        padding: 8px !important;
+        /* Ajusta preenchimento interno no papel */
+    }
+
+    /* Fim da célula impressa */
+}
+
+/* Fim da mídia de impressão */
